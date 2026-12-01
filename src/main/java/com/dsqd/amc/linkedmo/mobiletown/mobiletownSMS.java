@@ -53,6 +53,11 @@ public class mobiletownSMS {
 		return "휴대폰약속번호 서비스 인증번호[" + random +"]을(를) 입력해주세요.";
 	}
 
+	// 가입 전용 인증번호 문구 ("<휴대폰약속번호서비스> 가입 인증번호는 [번호]입니다.")
+	public String setMessageSubscribe(String random) {
+		return "<휴대폰약속번호서비스> 가입 인증번호는 [" + random +"]입니다.";
+	}
+
 	public String setMessage101(String offercode) {
 		if ("91".equals(offercode)) {
 			return "휴대폰약속번호 신청 하시겠습니까?\n\n"+subscribe_url_bitly_91;

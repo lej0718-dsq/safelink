@@ -92,7 +92,7 @@ public class SubscribeMobiletown {
 		String msg = "";
 		mobiletownSMS api = new mobiletownSMS();
 		String rnumber = api.genRandoms();
-		String message = api.setMessage1(rnumber);
+		String message = "S".equals(purpose) ? api.setMessageSubscribe(rnumber) : api.setMessage1(rnumber);
 		JSONObject resp = api.sendSms(mobileno, message);
 		int code = (int) resp.get("code");
 		msg = resp.getAsString("msg");

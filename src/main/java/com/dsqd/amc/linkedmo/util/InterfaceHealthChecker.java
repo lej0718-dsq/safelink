@@ -65,7 +65,7 @@ public class InterfaceHealthChecker extends Thread {
                             }
                             allServersDown = false;
                         } else {
-                            interfaceManager.getActiveServerList().remove(server);
+                            System.err.println("Health check failed but keeping server active (single-server, no failover): " + server);
                         }
                 	}
                 	
@@ -82,14 +82,14 @@ public class InterfaceHealthChecker extends Thread {
 	                            }
 	                            allServersDown = false;
 	                        } else {
-	                            interfaceManager.getActiveServerList().remove(server);
+	                            System.err.println("Health check failed but keeping server active (single-server, no failover): " + server);
 	                        }
 	                    } else {
-	                        interfaceManager.getActiveServerList().remove(server);
+	                        System.err.println("Health check failed but keeping server active (single-server, no failover): " + server);
 	                    }
                 	}
                 } catch (IOException e) {
-                    interfaceManager.getActiveServerList().remove(server);
+                    System.err.println("Health check failed but keeping server active (single-server, no failover): " + server);
                 }
             }
 
